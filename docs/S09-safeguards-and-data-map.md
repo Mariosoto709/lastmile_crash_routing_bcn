@@ -1,6 +1,6 @@
 # S9. Numerical safeguards, limitations and data map
 
-Reported objectives are retained at original precision for dominance, epsilon admissibility and certification. Display rounding must not alter decisions. The largest raw shortfall of C relative to B within an allowance is $1.58\times10^{-9}$ H units, below the diagnostic comparison tolerance of $10^{-9}$ relative units. Six C zero-premium selections are unavailable, with economic gaps approximately EUR 0.018-0.395 above A.
+Reported objectives are retained at original precision for dominance, epsilon admissibility and certification. Display rounding must not alter decisions. The largest absolute shortfall of C relative to B within an allowance is $1.58\times10^{-9}$ H units (N50-B08-walking, seed 505, zero allowance). Dividing this difference by the corresponding B value, $H_B=83.48851939739058$, gives a relative error of approximately $1.9\times10^{-11}$. This relative error, not the absolute difference in H units, is compared with the diagnostic relative tolerance of $10^{-9}$. Six C zero-premium selections are unavailable, with economic gaps approximately EUR 0.018-0.395 above A.
 
 The nine exact N8 references apply only to their path catalogs and operating models. The 18 N20/N50 references are heuristic. A combined reference front across compatible seeds may be useful descriptively, but it is not the independent achievement of any one search or proof of global Pareto optimality. Historical involvement is not measured crash risk or an expected causal effect.
 
