@@ -38,6 +38,17 @@ def main():
         if Path(name).suffix in ('.csv','.json','.py'):
             data=data.replace(b'\r\n',b'\n')
         assert hashlib.sha256(data).hexdigest()==digest, name
+    # Verify the authorized label translation against the original scientific bytes.
+    for name, revision in inv.get('publication_label_revisions', {}).items():
+        data = (root/name).read_bytes().replace(b'\r\n', b'\n')
+        for original, translated in revision['unit_labels'].items():
+            data = data.replace(('\n'+translated+',').encode(), ('\n'+original+',').encode())
+        assert hashlib.sha256(data).hexdigest() == revision['original_normalized_sha256'], name
+    temporal = rows(root/'data/TEMPORAL_VALIDATION_6.csv')
+    assert len(temporal) == 6 and {r['unit'] for r in temporal} == {'corridor', 'intersection'}
+    assert all(re.fullmatch(r'[0-9a-f]{64}', r[k])
+               for r in rows(root/'data/SEEDS_AND_COSTS_27.csv')
+               for k in ('address_seed', 'demand_seed'))
     catalogs=rows(root/'data/CATALOGUE_PATH_COUNTS.csv')
     assert len(catalogs)==27 and len({r['domain'] for r in catalogs})==27
     assert sum(int(r['pairs']) for r in catalogs)==27124

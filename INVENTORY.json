@@ -59,7 +59,7 @@
     "data/SEEDS_AND_COSTS_27.csv": "0df5ce86d8c5d71775c769b4bb4029efa02dd05b2151a4d76431bd49dae3f698",
     "data/SEED_ROBUSTNESS.csv": "961811413c8651e9590eb37fb0ee4996ccbc33a9dd4ded7ffd11390e8b3eb47c",
     "data/SELECTED_OPERATIONAL_SUMMARY.csv": "825a5c7c8ad8247ca99f02447d294662ab3240bcfe76926f7c0a72a045935226",
-    "data/TEMPORAL_VALIDATION_6.csv": "0fc50f517f3dd6dcb1a50df5a0c6c3509db340b583e57b4c8cd1bc7d15cc4a10",
+    "data/TEMPORAL_VALIDATION_6.csv": "04f8ecf18c3ad751f6b476ac84abb1d973c1fc94424ec853b834911450c090d1",
     "data/VALIDATION_COMPARISONS_ORIGINAL.csv": "02187681a818fe33eaf377d719709e3bbb60bd26a9180a6ec052515b692ff6f6",
     "data/VALIDATION_METRICS_ORIGINAL.csv": "e9efc9112a30f14bcac26a3c806b3db1666ab7a6aee2c06dc8567fb2dbf113f2",
     "figures/N50-budget-robustness.pdf": "cbe61c77e118f192443a978643143fce2045c0eb2a714939ef80bad280b36271",
@@ -159,5 +159,15 @@
     },
     "environment_scope": "Delivery-reception record and subsequent local verification; not proof of original fitting environment or every experimental run",
     "section": "docs/S08-search-effort.md"
+  },
+  "publication_label_revisions": {
+    "data/TEMPORAL_VALIDATION_6.csv": {
+      "original_normalized_sha256": "0fc50f517f3dd6dcb1a50df5a0c6c3509db340b583e57b4c8cd1bc7d15cc4a10",
+      "unit_labels": {
+        "corredores": "corridor",
+        "cruces": "intersection"
+      },
+      "scope": "Unit-label translation only; all numerical fields and row ordering unchanged."
+    }
   }
 }
