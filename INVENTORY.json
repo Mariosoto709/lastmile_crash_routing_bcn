@@ -119,7 +119,6 @@
     "docs/S09-safeguards-and-data-map.md",
     "docs/S10-robustness.md",
     "docs/S11-cycling-intersection-decomposition.md",
-    "explorer/README.md",
     "figures/N50-budget-robustness.pdf",
     "figures/N50-budget-robustness.png",
     "figures/search-exact.pdf",
@@ -131,7 +130,8 @@
     "reproducibility/cycling-decomposition/README.md",
     "reproducibility/cycling-decomposition/VALIDATION.json",
     "reproducibility/cycling-decomposition/verify_cycling_decomposition.py",
-    "supplementary.pdf"
+    "technical_documentation.pdf",
+    "reproducibility/retained_exports_sha256.json"
   ],
   "computational_provenance": {
     "osrm": {
@@ -169,5 +169,20 @@
       },
       "scope": "Unit-label translation only; all numerical fields and row ordering unchanged."
     }
+  },
+  "retained_scientific_exports": {
+    "manifest": "reproducibility/retained_exports_sha256.json",
+    "sha256": "86f0d7bcf002d11f6a673baaf4de329b2adb318973b41552023038114ab2c03c",
+    "count": 8474,
+    "source_commit": "478134369207462914c4de643323b416d5baa423"
+  },
+  "repository_presentation": {
+    "category": "Research Data and Reproducibility",
+    "documentation": "Technical Documentation",
+    "paper_title": "Integrating Road Safety into Last-Mile Distribution: A Bi-Objective Optimization Approach Using Barcelona Open Data",
+    "authors": "Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu and Raquel Sanchis",
+    "repository": "https://github.com/Mariosoto709/lastmile_crash_routing_bcn",
+    "pdf": "technical_documentation.pdf",
+    "label_scope": "Sections S1-S11, Tables S1-S26 and Figures S1-S2 identify repository documentation, not a separate journal attachment."
   }
 }

@@ -11,7 +11,7 @@ This directory supports [Section S11 and Table S26](../../docs/S11-cycling-inter
 | [VALIDATION.json](VALIDATION.json) | Unmodified report of the source reconstruction performed on 22 December 2026: 90 selections, nine catalogues, no mismatches. It is not a new certification receipt. |
 | [PROVENANCE.json](PROVENANCE.json) | Hashes linking the CSV, script and validation report to the validated source package. |
 
-The original acquired catalogues, certificate SQLite databases, frozen RateBundles, physical-group mapping and original statistical delivery are **not included**. They require authorized access to the complete local E1 computational archives. Public supplementary tables alone cannot reproduce the physical accounting. No customer coordinates, original statistical delivery, optimization journals or large databases have been added here.
+The original acquired catalogues, certificate SQLite databases, frozen RateBundles, physical-group mapping and original statistical delivery are **not included**. They require authorized access to the complete local E1 computational archives. Public analysis tables alone cannot reproduce the physical accounting. No customer coordinates, original statistical delivery, optimization journals or large databases have been added here.
 
 Scoped `.gitattributes` entries preserve the original bytes of the CSV, verifier and recorded validation report across Windows/Linux checkouts, preventing automatic line-ending conversion from invalidating their provenance hashes. Other repository files retain their existing Git settings.
 
@@ -52,9 +52,9 @@ The verifier checks completion and catalogue hashes, database/domain metadata, f
 
 ## Run the verification
 
-Requirements: Python 3.10+ and `ijson`. The remaining modules are from the Python standard library. No optimizer, OSRM service, statistical-fitting environment or network connection is required. Use an existing suitable Python environment; this supplementary repository does not install dependencies automatically.
+Requirements: Python 3.10+ and `ijson`. The remaining modules are from the Python standard library. No optimizer, OSRM service, statistical-fitting environment or network connection is required. Use an existing suitable Python environment; this repository does not install dependencies automatically.
 
-From the supplementary repository root in PowerShell:
+From the repository root in PowerShell:
 
 ```powershell
 $supp = (Get-Location).Path

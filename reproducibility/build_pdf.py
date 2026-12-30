@@ -1,4 +1,4 @@
-"""Build the supplementary PDF from its Markdown sources; no scientific evaluation.
+"""Build the technical documentation PDF from its Markdown sources; no scientific evaluation.
 
 Requires Pandoc and a locally installed Tectonic. Paths may be given explicitly.
 Cached TeX resources are used unless --allow-downloads is supplied for initial
@@ -6,6 +6,13 @@ setup. Intermediate files stay in a temporary folder.
 """
 import argparse, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
+from urllib.parse import quote
+
+PAPER_TITLE = 'Integrating Road Safety into Last-Mile Distribution: A Bi-Objective Optimization Approach Using Barcelona Open Data'
+AUTHORS = 'Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu and Raquel Sanchis'
+OUTPUT_PDF = 'technical_documentation.pdf'
+PUBLIC_REPOSITORY = 'https://github.com/Mariosoto709/lastmile_crash_routing_bcn'
+REFERENCE_COMMIT = '478134369207462914c4de643323b416d5baa423'
 
 PREAMBLE = r'''\documentclass[10pt,a4paper]{article}
 \usepackage[OT1]{fontenc}
@@ -21,13 +28,14 @@ PREAMBLE = r'''\documentclass[10pt,a4paper]{article}
 \setlength{\emergencystretch}{3em}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \providecommand{\pandocbounded}[1]{#1}
-\hypersetup{pdftitle={Vehicles: Supplementary material},pdfauthor={Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu, Raquel Sanchis}}
+\hypersetup{pdftitle={Integrating Road Safety into Last-Mile Distribution: A Bi-Objective Optimization Approach Using Barcelona Open Data},pdfauthor={Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu and Raquel Sanchis},pdfsubject={Technical Documentation - Research Data and Reproducibility}}
 \begin{document}
 \begin{center}
-{\Large\bfseries Integrating Road Safety into Last-Mile Distribution Planning:\\[4pt]
-A Multi-Objective Optimization Approach Using Open Data from Barcelona}\par\medskip
-{\large Supplementary material}\par\medskip
-Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu and Raquel Sanchis
+{\Large\bfseries Integrating Road Safety into Last-Mile Distribution:\\[4pt]
+A Bi-Objective Optimization Approach Using Barcelona Open Data}\par\medskip
+{\large Technical Documentation}\par\medskip
+Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu and Raquel Sanchis\par\medskip
+{\small\urlstyle{same} Research Data and Reproducibility\par \url{https://github.com/Mariosoto709/lastmile_crash_routing_bcn}}
 \end{center}
 \tableofcontents\clearpage
 '''
@@ -65,7 +73,12 @@ def compile_sources(root, pandoc):
             target = (path.parent / dest).resolve()
             if target.suffix == '.md' and target.parent == (root / 'docs').resolve():
                 return f'[{label}](#supp:S{int(target.name[1:3])})'
-            return f'[{label}]({target.relative_to(root).as_posix()})'
+            relative = target.relative_to(root).as_posix()
+            if not target.exists():
+                raise FileNotFoundError(target)
+            kind = 'tree' if target.is_dir() else 'blob'
+            url = f'{PUBLIC_REPOSITORY}/{kind}/{REFERENCE_COMMIT}/' + quote(relative, safe='/')
+            return f'[{label}]({url})'
         text = re.sub(r'(?<!!)\[([^\]]*)\]\(([^)]+)\)', link, text)
         text = text.replace('../figures/', 'figures/')
         # Caption anchors also cover the nine electronic-table descriptions.
@@ -106,19 +119,19 @@ def main():
                         help='Allow Tectonic to fetch missing standard TeX resources')
     args = parser.parse_args(); root = args.root.resolve()
     source = compile_sources(root, args.pandoc)
-    with tempfile.TemporaryDirectory(prefix='vehicles-supp-') as tmp:
+    with tempfile.TemporaryDirectory(prefix='vehicles-docs-') as tmp:
         work = Path(tmp)
-        (work/'supplementary.tex').write_text(source, encoding='utf-8', newline='\n')
+        (work/'technical_documentation.tex').write_text(source, encoding='utf-8', newline='\n')
         (work/'figures').mkdir()
         for figure in (root/'figures').glob('*.pdf'):
             shutil.copyfile(figure, work/'figures'/figure.name)
         run = subprocess.run([args.tectonic, *([] if args.allow_downloads else ['--only-cached']), '--keep-logs', '--outdir', tmp,
-                              'supplementary.tex'], cwd=work, capture_output=True,
+                              'technical_documentation.tex'], cwd=work, capture_output=True,
                              encoding='utf-8', errors='replace')
         print(run.stdout); print(run.stderr)
         if run.returncode: raise SystemExit(run.returncode)
-        shutil.copyfile(Path(tmp)/'supplementary.pdf', root/'supplementary.pdf')
-    print(root/'supplementary.pdf')
+        shutil.copyfile(Path(tmp)/OUTPUT_PDF, root/OUTPUT_PDF)
+    print(root/OUTPUT_PDF)
 
 
 if __name__ == '__main__': main()

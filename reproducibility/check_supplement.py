@@ -1,4 +1,4 @@
-"""Validate supplementary structure, links, archived tables and source hashes.
+"""Validate research documentation, archived tables and source hashes.
 
 Uses Python's standard library. No optimization, OSRM or physical certification.
 """
@@ -24,7 +24,7 @@ def main():
         figures += list(map(int, re.findall(r'<figcaption>Figure S(\d+)\.', text)))
     assert sorted(table_numbers) == list(range(1,27)), table_numbers
     assert sorted(figures) == [1,2], figures
-    for p in [root/'README.md', root/'data/README.md', *sections, *sorted((root/'reproducibility').rglob('*.md')), root/'explorer/README.md']:
+    for p in [root/'README.md', root/'data/README.md', *sections, *sorted((root/'reproducibility').rglob('*.md'))]:
         text = p.read_text(encoding='utf-8')
         assert not re.search(r'DATA NEEDED|EVIDENCE NEEDED|co-author review|provisional', text, re.I), p
         for dest in re.findall(r'\[[^\]]*\]\(([^)]+)\)',text) + re.findall(r'<img[^>]+src="([^"]+)"', text):
@@ -49,6 +49,22 @@ def main():
     assert all(re.fullmatch(r'[0-9a-f]{64}', r[k])
                for r in rows(root/'data/SEEDS_AND_COSTS_27.csv')
                for k in ('address_seed', 'demand_seed'))
+    archive = inv['retained_scientific_exports']
+    manifest_data = (root/archive['manifest']).read_bytes().replace(b'\r\n', b'\n')
+    assert hashlib.sha256(manifest_data).hexdigest() == archive['sha256']
+    retained = json.loads(manifest_data)
+    assert retained['count'] == len(retained['files']) == archive['count'] == 8474
+    for name, digest in retained['files'].items():
+        data = (root/name).read_bytes()
+        if Path(name).suffix in ('.js', '.json', '.csv'):
+            data = data.replace(b'\r\n', b'\n')
+        assert hashlib.sha256(data).hexdigest() == digest, name
+    local_only = {line.lstrip('/') for line in (root/'.gitignore').read_text().splitlines()
+                  if line.startswith('/explorer/')}
+    actual = {p.relative_to(root).as_posix() for p in (root/'explorer').rglob('*') if p.is_file()}
+    assert actual - local_only == set(retained['files'])
+    for name in inv['publication_files']:
+        assert (root/name).exists(), name
     catalogs=rows(root/'data/CATALOGUE_PATH_COUNTS.csv')
     assert len(catalogs)==27 and len({r['domain'] for r in catalogs})==27
     assert sum(int(r['pairs']) for r in catalogs)==27124
@@ -79,11 +95,16 @@ def main():
         assert abs(float(r['delta_total'])-sum(float(r['delta_'+k]) for k in ('corridor','signal','other')))<1e-10
     assert sum(r['primary_component']=='intersection' for r in cycling)==40
     assert sum(r['primary_component']=='unchanged' for r in cycling)==5
-    assert (root/'supplementary.pdf').is_file()
+    from build_pdf import PAPER_TITLE, AUTHORS, OUTPUT_PDF, PUBLIC_REPOSITORY
+    assert inv['repository_presentation']['paper_title'] == PAPER_TITLE
+    assert inv['repository_presentation']['repository'] == PUBLIC_REPOSITORY
+    assert inv['repository_presentation']['authors'] == AUTHORS
+    assert PAPER_TITLE in (root/'README.md').read_text(encoding='utf-8')
+    assert (root/OUTPUT_PDF).is_file()
     print(json.dumps(dict(status='PASSED',sections=11,tables=26,figures=2,
           electronic_tables=9,relative_links=links,paired_runs=135,cycling_pairs=45,
           epsilon_attained=376,epsilon_unattained=29,
-          protected_files=len(inv['protected_scientific_sha256']),
+          protected_files=len(inv['protected_scientific_sha256']),retained_scientific_exports=retained['count'],
           qualification='Archived-table and byte-integrity checks; not new physical certification'),indent=2))
 
 
