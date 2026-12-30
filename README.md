@@ -1,12 +1,14 @@
-# Integrating Road Safety into Last-Mile Distribution Planning - Supplementary Material
+# Research Data and Reproducibility
 
-Supplementary material for the article *Integrating Road Safety into Last-Mile Distribution Planning: A Multi-Objective Optimization Approach Using Open Data from Barcelona* (Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu and Raquel Sanchis), for *Vehicles* (MDPI).
+Data, methodological documentation and supporting verification scripts for *Integrating Road Safety into Last-Mile Distribution: A Bi-Objective Optimization Approach Using Barcelona Open Data* (Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu and Raquel Sanchis), for *Vehicles* (MDPI).
 
-The [compiled supplement](supplementary.pdf) and the editable section sources present the same material. The repository contains the supplementary documents and data (`docs/`, `data/`, `figures/`), and an interactive explorer (`explorer/`). The article cites its sections, tables and figures as S1-S11, Tables S1-S26 and Figures S1-S2; the tables below show where each one is.
+Canonical repository: [https://github.com/Mariosoto709/lastmile_crash_routing_bcn](https://github.com/Mariosoto709/lastmile_crash_routing_bcn).
 
-## Interactive explorer
+[Technical Documentation](technical_documentation.pdf) is a derived, readable version of the editable Markdown sources in `docs/`. It is repository documentation, not a separate journal attachment. Sections **S1-S11**, Tables **S1-S26** and Figures **S1-S2** retain their scientific content and stable numbering. Labels prefixed S identify the repository documentation.
 
-[`explorer/`](explorer/) contains an interactive web page with the archived results: the 27-domain summary, the Pareto fronts of A, B and C for every domain and seed, the selection under each cost allowance and the routes on the street network. Open `explorer/index.html` in a browser; see [`explorer/README.md`](explorer/README.md).
+## Retained scientific exports
+
+The existing directory `explorer/` retains serialized scientific data, identities, archived objective vectors and physical geometries; it is not an application entry point. Its files have not been migrated or recomputed. The [archive manifest](explorer/final/MANIFEST.json), [summary data](explorer/aggregates.json), [budget selections](explorer/budget_results.csv) and [portable integrity manifest](reproducibility/retained_exports_sha256.json) document those exports. JavaScript-wrapped payloads are archival data, not a replacement for the tabular data dictionary. Source records, physical solution IDs and historical metrics remain unchanged.
 
 ## Sections
 
@@ -66,7 +68,7 @@ Figures are in [`figures/`](figures/) as PNG (for viewing) and PDF (vector).
 
 ## Data files
 
-All CSV and JSON files are in [`data/`](data/); [`data/README.md`](data/README.md) describes each file and its columns. They keep the original floating-point values; the documents in `docs/` round them for presentation. [`data/CLAIM_TRACEABILITY.csv`](data/CLAIM_TRACEABILITY.csv) links key statements of the article to their source files.
+The analysis tables are in [`data/`](data/); [`data/README.md`](data/README.md) describes each file and its columns. They keep the original floating-point values; the documents in `docs/` round them for presentation. [`data/CLAIM_TRACEABILITY.csv`](data/CLAIM_TRACEABILITY.csv) links key statements of the article to their source files.
 
 The paired cycling decomposition is provided in [CYCLING_BC_5PCT.csv](data/CYCLING_BC_5PCT.csv). Its [read-only verifier and reproduction instructions](reproducibility/cycling-decomposition/README.md) require the original local E1 physical archives, which are not distributed in this repository.
 

@@ -36,9 +36,9 @@ Missing rates remain unknown. Modal access tags are screened; prohibited/private
 
 The archived rule adds zero physical distance and time: it changes the statistical association of movement already present in an OSRM path. Some certified partitions are inherited, so the number of newly recorded approximation checks does not measure the total number of approximations in a domain. The reported results use the archived spatial rules; no independent tolerance-sensitivity result is available.
 
-## Electronic supplementary tables
+## Electronic data tables
 
-The following formal tables are editable machine-readable files in the same project, not additional optimization runs.
+The following formal tables are editable machine-readable files in the same project, not additional optimization runs. Column definitions and units are provided in the [data dictionary](../data/README.md).
 
 #### Table S16. Original epsilon bounds and attainment.
 

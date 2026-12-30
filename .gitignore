@@ -4,3 +4,20 @@ __pycache__/
 *.log
 *.out
 *.toc
+
+# Local-only presentation files; scientific exports remain versioned.
+/explorer/README.md
+/explorer/aggregates.js
+/explorer/application.css
+/explorer/application.js
+/explorer/epsilon-empty-state.js
+/explorer/epsilon-status.js
+/explorer/explorer.css
+/explorer/explorer.js
+/explorer/index.html
+/explorer/pareto-plot.css
+/explorer/publication-view.js
+/explorer/route-explorer.css
+/explorer/route-explorer.js
+/explorer/seed-sets.js
+/explorer/solution-selection.js
