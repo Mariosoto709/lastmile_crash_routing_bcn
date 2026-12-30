@@ -1,6 +1,6 @@
 # Integrating Road Safety into Last-Mile Distribution Planning - Supplementary Material
 
-Supplementary material for the article *Integrating Road Safety into Last-Mile Distribution Planning: A Multi-Objective Optimization Approach Using Open Data from Barcelona* (Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan and Elena Perez-Bernabeu), for *Vehicles* (MDPI).
+Supplementary material for the article *Integrating Road Safety into Last-Mile Distribution Planning: A Multi-Objective Optimization Approach Using Open Data from Barcelona* (Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu and Raquel Sanchis), for *Vehicles* (MDPI).
 
 The [compiled supplement](supplementary.pdf) and the editable section sources present the same material. The repository contains the supplementary documents and data (`docs/`, `data/`, `figures/`), and an interactive explorer (`explorer/`). The article cites its sections, tables and figures as S1-S11, Tables S1-S26 and Figures S1-S2; the tables below show where each one is.
 
@@ -72,7 +72,7 @@ The paired cycling decomposition is provided in [CYCLING_BC_5PCT.csv](data/CYCLI
 
 ## Data sources
 
-Crash records, street network and addresses come from Open Data BCN (Ajuntament de Barcelona). Paths were obtained with OSRM on OpenStreetMap data (© OpenStreetMap contributors, ODbL).
+Crash records, official addresses and neighborhood boundaries come from Open Data BCN (Ajuntament de Barcelona). The street network comes from OpenStreetMap (© OpenStreetMap contributors, ODbL), and paths were obtained with OSRM on that network.
 
 ## License and citation
 
