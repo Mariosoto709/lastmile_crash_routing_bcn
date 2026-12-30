@@ -131,7 +131,8 @@
     "reproducibility/cycling-decomposition/README.md",
     "reproducibility/cycling-decomposition/VALIDATION.json",
     "reproducibility/cycling-decomposition/verify_cycling_decomposition.py",
-    "supplementary.pdf"
+    "Supplementary Integrating Road Safety into Last-Mile Distribution A bi-objective optimization approach using Barcelona open data.pdf",
+    "reproducibility/package_mdpi.py"
   ],
   "computational_provenance": {
     "osrm": {
@@ -169,5 +170,30 @@
       },
       "scope": "Unit-label translation only; all numerical fields and row ordering unchanged."
     }
+  },
+  "editorial_publication": {
+    "title": "Integrating Road Safety into Last-Mile Distribution: A Bi-Objective Optimization Approach Using Barcelona Open Data",
+    "authors": [
+      "Santiago Tejada-Orozco",
+      "Mario Soto-Ramos",
+      "Angel A. Juan",
+      "Elena Perez-Bernabeu",
+      "Raquel Sanchis"
+    ],
+    "repository": "https://github.com/Mariosoto709/lastmile_crash_routing_bcn_supplementary",
+    "pdf": "Supplementary Integrating Road Safety into Last-Mile Distribution A bi-objective optimization approach using Barcelona open data.pdf",
+    "auxiliary_reference_commit": "478134369207462914c4de643323b416d5baa423",
+    "electronic_tables": {
+      "S16": "data/EPSILON_ORIGINAL.csv",
+      "S17": "data/INITIAL_POOLS.csv",
+      "S18": "data/RUN_BASES_AND_METRICS.csv",
+      "S19": "data/EPSILON_SEARCHES.csv",
+      "S20": "data/PAIRED_COMPARISONS.csv",
+      "S21": "data/ALLOWANCE_RESULTS.csv",
+      "S22": "data/DOMAIN_AGGREGATES_27.csv",
+      "S23": "data/H_COMPONENTS_5PCT_270.csv",
+      "S24": "data/VALIDATION_METRICS_ORIGINAL.csv"
+    },
+    "data_dictionary": "data/README.md"
   }
 }

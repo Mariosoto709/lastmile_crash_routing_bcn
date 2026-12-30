@@ -79,7 +79,12 @@ def main():
         assert abs(float(r['delta_total'])-sum(float(r['delta_'+k]) for k in ('corridor','signal','other')))<1e-10
     assert sum(r['primary_component']=='intersection' for r in cycling)==40
     assert sum(r['primary_component']=='unchanged' for r in cycling)==5
-    assert (root/'supplementary.pdf').is_file()
+    from build_pdf import PAPER_TITLE, AUTHORS, OUTPUT_PDF, PUBLIC_REPOSITORY
+    assert inv['editorial_publication']['title'] == PAPER_TITLE
+    assert inv['editorial_publication']['repository'] == PUBLIC_REPOSITORY
+    assert ', '.join(inv['editorial_publication']['authors'][:-1]) + ' and ' + inv['editorial_publication']['authors'][-1] == AUTHORS
+    assert PAPER_TITLE in (root/'README.md').read_text(encoding='utf-8')
+    assert (root/OUTPUT_PDF).is_file()
     print(json.dumps(dict(status='PASSED',sections=11,tables=26,figures=2,
           electronic_tables=9,relative_links=links,paired_runs=135,cycling_pairs=45,
           epsilon_attained=376,epsilon_unattained=29,

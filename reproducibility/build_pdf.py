@@ -6,6 +6,24 @@ setup. Intermediate files stay in a temporary folder.
 """
 import argparse, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
+from urllib.parse import quote
+
+PAPER_TITLE = 'Integrating Road Safety into Last-Mile Distribution: A Bi-Objective Optimization Approach Using Barcelona Open Data'
+AUTHORS = 'Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu and Raquel Sanchis'
+OUTPUT_PDF = 'Supplementary Integrating Road Safety into Last-Mile Distribution A bi-objective optimization approach using Barcelona open data.pdf'
+PUBLIC_REPOSITORY = 'https://github.com/Mariosoto709/lastmile_crash_routing_bcn_supplementary'
+REFERENCE_COMMIT = '478134369207462914c4de643323b416d5baa423'
+ELECTRONIC_TABLES = ('data/EPSILON_ORIGINAL.csv', 'data/INITIAL_POOLS.csv', 'data/RUN_BASES_AND_METRICS.csv', 'data/EPSILON_SEARCHES.csv', 'data/PAIRED_COMPARISONS.csv', 'data/ALLOWANCE_RESULTS.csv', 'data/DOMAIN_AGGREGATES_27.csv', 'data/H_COMPONENTS_5PCT_270.csv', 'data/VALIDATION_METRICS_ORIGINAL.csv')
+LOCAL_PUBLICATION_FILES = {*ELECTRONIC_TABLES, 'data/README.md'}
+
+
+def public_url(root, target):
+    relative = target.resolve().relative_to(root.resolve())
+    if not target.exists():
+        raise FileNotFoundError(target)
+    kind = 'tree' if target.is_dir() else 'blob'
+    return f'{PUBLIC_REPOSITORY}/{kind}/{REFERENCE_COMMIT}/' + quote(relative.as_posix(), safe='/')
+
 
 PREAMBLE = r'''\documentclass[10pt,a4paper]{article}
 \usepackage[OT1]{fontenc}
@@ -21,11 +39,11 @@ PREAMBLE = r'''\documentclass[10pt,a4paper]{article}
 \setlength{\emergencystretch}{3em}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \providecommand{\pandocbounded}[1]{#1}
-\hypersetup{pdftitle={Vehicles: Supplementary material},pdfauthor={Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu, Raquel Sanchis}}
+\hypersetup{pdftitle={Integrating Road Safety into Last-Mile Distribution: A Bi-Objective Optimization Approach Using Barcelona Open Data},pdfauthor={Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu and Raquel Sanchis}}
 \begin{document}
 \begin{center}
-{\Large\bfseries Integrating Road Safety into Last-Mile Distribution Planning:\\[4pt]
-A Multi-Objective Optimization Approach Using Open Data from Barcelona}\par\medskip
+{\Large\bfseries Integrating Road Safety into Last-Mile Distribution:\\[4pt]
+A Bi-Objective Optimization Approach Using Barcelona Open Data}\par\medskip
 {\large Supplementary material}\par\medskip
 Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu and Raquel Sanchis
 \end{center}
@@ -65,7 +83,9 @@ def compile_sources(root, pandoc):
             target = (path.parent / dest).resolve()
             if target.suffix == '.md' and target.parent == (root / 'docs').resolve():
                 return f'[{label}](#supp:S{int(target.name[1:3])})'
-            return f'[{label}]({target.relative_to(root).as_posix()})'
+            relative = target.relative_to(root).as_posix()
+            destination = relative if relative in LOCAL_PUBLICATION_FILES else public_url(root, target)
+            return f'[{label}]({destination})'
         text = re.sub(r'(?<!!)\[([^\]]*)\]\(([^)]+)\)', link, text)
         text = text.replace('../figures/', 'figures/')
         # Caption anchors also cover the nine electronic-table descriptions.
@@ -117,8 +137,8 @@ def main():
                              encoding='utf-8', errors='replace')
         print(run.stdout); print(run.stderr)
         if run.returncode: raise SystemExit(run.returncode)
-        shutil.copyfile(Path(tmp)/'supplementary.pdf', root/'supplementary.pdf')
-    print(root/'supplementary.pdf')
+        shutil.copyfile(Path(tmp)/'supplementary.pdf', root/OUTPUT_PDF)
+    print(root/OUTPUT_PDF)
 
 
 if __name__ == '__main__': main()

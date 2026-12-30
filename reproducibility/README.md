@@ -1,6 +1,6 @@
 # Rebuilding and checking the supplement
 
-The Markdown sections in `docs/` are the primary editable source for the derived `supplementary.pdf`. The generated PDF contains S1-S11, the formatted tables and Figures S1-S2. Tables S16-S24 are electronic CSV tables; their descriptions and file links are included in S9.
+The Markdown sections in `docs/` are the primary editable source for the derived `Supplementary Integrating Road Safety into Last-Mile Distribution A bi-objective optimization approach using Barcelona open data.pdf`. The generated PDF contains S1-S11, the formatted tables and Figures S1-S2. Tables S16-S24 are electronic CSV tables; their descriptions and file links are included in S9.
 
 ## PDF build
 
@@ -39,3 +39,18 @@ The PDF build was validated with Pandoc 3.11 and Tectonic 0.17.0; the table chec
 ## Physical accounting reconstruction
 
 The [cycling decomposition procedure](cycling-decomposition/README.md) additionally requires the complete authorized E1 physical archives and `ijson`. Those large local resources are not included here. The original source-reconstruction report remains available in that directory, separately from the publication build and table checks.
+
+## MDPI submission package
+
+After rebuilding and validating the PDF:
+
+```powershell
+python -B reproducibility/check_supplement.py
+python -B reproducibility/package_mdpi.py --output "../Vehicles_MDPI_Supplementary.zip"
+```
+
+The independent ZIP contains exactly the PDF, the nine unchanged CSV files for electronic Tables S16-S24 in `data/`, and `data/README.md` as their dictionary. The dictionary is a delivery copy with auxiliary links redirected; its definitions are unchanged. The packager refuses to overwrite an existing ZIP.
+
+The PDF retains local links only for these nine CSV files and their dictionary. Auxiliary links use immutable GitHub revision `478134369207462914c4de643323b416d5baa423` of the canonical repository; internal section links remain internal. Keeping the `data/` folder allows the PDF to work after extraction outside the repository. No scientific inputs or original provenance are changed. An internet connection is required for the auxiliary files not distributed in the ZIP.
+
+The title and five-author order are recorded in the PDF, its metadata, README and INVENTORY.json. The technical domain-identity key in the Explorer is preserved for archive compatibility; it is not an editorial attribution. The package does not contain large original optimization or certification archives.

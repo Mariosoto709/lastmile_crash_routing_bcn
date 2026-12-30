@@ -38,7 +38,7 @@ The archived rule adds zero physical distance and time: it changes the statistic
 
 ## Electronic supplementary tables
 
-The following formal tables are editable machine-readable files in the same project, not additional optimization runs.
+The following formal tables are editable machine-readable files in the same project, not additional optimization runs. Column definitions, units and domain codes are provided in the [data dictionary](../data/README.md).
 
 #### Table S16. Original epsilon bounds and attainment.
 

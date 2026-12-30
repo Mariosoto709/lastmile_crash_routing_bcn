@@ -1,8 +1,10 @@
-# Integrating Road Safety into Last-Mile Distribution Planning - Supplementary Material
+# Integrating Road Safety into Last-Mile Distribution: A Bi-Objective Optimization Approach Using Barcelona Open Data - Supplementary Material
 
-Supplementary material for the article *Integrating Road Safety into Last-Mile Distribution Planning: A Multi-Objective Optimization Approach Using Open Data from Barcelona* (Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu and Raquel Sanchis), for *Vehicles* (MDPI).
+Supplementary material for the article *Integrating Road Safety into Last-Mile Distribution: A Bi-Objective Optimization Approach Using Barcelona Open Data* (Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu and Raquel Sanchis), for *Vehicles* (MDPI).
 
-The [compiled supplement](supplementary.pdf) and the editable section sources present the same material. The repository contains the supplementary documents and data (`docs/`, `data/`, `figures/`), and an interactive explorer (`explorer/`). The article cites its sections, tables and figures as S1-S11, Tables S1-S26 and Figures S1-S2; the tables below show where each one is.
+The [compiled supplement](Supplementary%20Integrating%20Road%20Safety%20into%20Last-Mile%20Distribution%20A%20bi-objective%20optimization%20approach%20using%20Barcelona%20open%20data.pdf) and the editable section sources present the same material. The repository contains the supplementary documents and data (`docs/`, `data/`, `figures/`), and an interactive explorer (`explorer/`). The article cites its sections, tables and figures as S1-S11, Tables S1-S26 and Figures S1-S2; the tables below show where each one is.
+
+Canonical repository: [https://github.com/Mariosoto709/lastmile_crash_routing_bcn_supplementary](https://github.com/Mariosoto709/lastmile_crash_routing_bcn_supplementary).
 
 ## Interactive explorer
 
