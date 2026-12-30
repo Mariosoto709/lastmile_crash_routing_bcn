@@ -21,13 +21,13 @@ PREAMBLE = r'''\documentclass[10pt,a4paper]{article}
 \setlength{\emergencystretch}{3em}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \providecommand{\pandocbounded}[1]{#1}
-\hypersetup{pdftitle={Vehicles: Supplementary material},pdfauthor={Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu}}
+\hypersetup{pdftitle={Vehicles: Supplementary material},pdfauthor={Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu, Raquel Sanchis}}
 \begin{document}
 \begin{center}
 {\Large\bfseries Integrating Road Safety into Last-Mile Distribution Planning:\\[4pt]
 A Multi-Objective Optimization Approach Using Open Data from Barcelona}\par\medskip
 {\large Supplementary material}\par\medskip
-Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan and Elena Perez-Bernabeu
+Santiago Tejada-Orozco, Mario Soto-Ramos, Angel A. Juan, Elena Perez-Bernabeu and Raquel Sanchis
 \end{center}
 \tableofcontents\clearpage
 '''
